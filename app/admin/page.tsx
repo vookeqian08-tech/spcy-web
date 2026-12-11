@@ -225,22 +225,22 @@ export default function SpcyAdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
         <form
           onSubmit={handleLogin}
-          className="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl w-full max-w-sm space-y-4"
+          className="bg-slate-900 border border-slate-800 p-6 rounded-2xl w-full max-w-sm space-y-4"
         >
-          <h1 className="text-xl font-black text-emerald-400 text-center">spcy.em 员工后台</h1>
+          <h1 className="text-xl font-black text-sky-400 text-center">spcy.em 员工后台</h1>
           <input
             type="password"
             placeholder="请输入员工管理密码"
             value={passwordInput}
             onChange={(e) => setPasswordInput(e.target.value)}
-            className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-emerald-500"
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-sky-500"
           />
           <button
             type="submit"
-            className="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-2.5 rounded-xl text-sm transition"
+            className="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition"
           >
             解锁进入后台
           </button>
@@ -250,17 +250,17 @@ export default function SpcyAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 pb-12">
-      <header className="bg-zinc-900 border-b border-zinc-800 px-4 py-4">
+    <div className="min-h-screen bg-slate-950 text-slate-100 pb-12">
+      <header className="bg-slate-900 border-b border-slate-800 px-4 py-4">
         <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
-          <h1 className="text-xl font-black text-emerald-400">spcy.em 后台管理系统</h1>
+          <h1 className="text-xl font-black text-sky-400">spcy.em 后台管理系统</h1>
           <div className="flex gap-2">
             <button
               onClick={() => setActiveTab('orders')}
               className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
                 activeTab === 'orders'
-                  ? 'bg-emerald-500 text-zinc-950'
-                  : 'bg-zinc-800 text-zinc-300'
+                  ? 'bg-sky-500 text-slate-950'
+                  : 'bg-slate-800 text-slate-300'
               }`}
             >
               订单处理 ({orders.filter((o) => o.status === 'pending').length} 待处理)
@@ -269,8 +269,8 @@ export default function SpcyAdminPage() {
               onClick={() => setActiveTab('products')}
               className={`px-4 py-1.5 rounded-lg text-sm font-bold transition ${
                 activeTab === 'products'
-                  ? 'bg-emerald-500 text-zinc-950'
-                  : 'bg-zinc-800 text-zinc-300'
+                  ? 'bg-sky-500 text-slate-950'
+                  : 'bg-slate-800 text-slate-300'
               }`}
             >
               商品与分类管理 ({products.length})
@@ -283,23 +283,23 @@ export default function SpcyAdminPage() {
         {activeTab === 'orders' ? (
           <div className="space-y-4">
             {orders.length === 0 && (
-              <p className="text-center text-zinc-500 py-12">暂无顾客订单</p>
+              <p className="text-center text-slate-500 py-12">暂无顾客订单</p>
             )}
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col md:flex-row justify-between gap-4"
+                className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row justify-between gap-4"
               >
                 <div className="space-y-2 flex-1">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-bold text-emerald-400">{order.order_no}</span>
+                    <span className="font-mono font-bold text-sky-400">{order.order_no}</span>
                     <span
                       className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
                         order.status === 'pending'
                           ? 'bg-amber-500/20 text-amber-400'
                           : order.status === 'processing'
                           ? 'bg-blue-500/20 text-blue-400'
-                          : 'bg-emerald-500/20 text-emerald-400'
+                          : 'bg-sky-500/20 text-sky-400'
                       }`}
                     >
                       {order.status === 'pending'
@@ -308,40 +308,40 @@ export default function SpcyAdminPage() {
                         ? '打包配送中'
                         : '已完成'}
                     </span>
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs text-slate-500">
                       {new Date(order.created_at).toLocaleString()}
                     </span>
                   </div>
 
-                  <div className="text-sm text-zinc-300">
+                  <div className="text-sm text-slate-300">
                     <p>
                       顾客：<span className="font-bold text-white">{order.customer_name}</span> ·{' '}
                       <a
                         href={`https://wa.me{order.customer_phone.replace(/[^0-9]/g, '')}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-emerald-400 underline"
+                        className="text-sky-400 underline"
                       >
                         {order.customer_phone} (点击联系 WhatsApp)
                       </a>
                     </p>
-                    <p className="text-zinc-400 text-xs mt-1">
+                    <p className="text-slate-400 text-xs mt-1">
                       方式：{order.delivery_method} | 地址：{order.delivery_address}
                     </p>
                   </div>
 
-                  <div className="bg-zinc-950 p-3 rounded-xl space-y-1">
+                  <div className="bg-slate-950 p-3 rounded-xl space-y-1">
                     {order.items.map((item, idx) => (
                       <div key={idx} className="flex justify-between text-xs">
                         <span>
                           {item.name} × {item.quantity}
                         </span>
-                        <span className="text-zinc-400">
+                        <span className="text-slate-400">
                           RM {(item.price * item.quantity).toFixed(2)}
                         </span>
                       </div>
                     ))}
-                    <div className="border-t border-zinc-800 pt-1.5 mt-1.5 flex justify-between font-bold text-sm text-emerald-400">
+                    <div className="border-t border-slate-800 pt-1.5 mt-1.5 flex justify-between font-bold text-sm text-sky-400">
                       <span>实付总额</span>
                       <span>RM {Number(order.total_amount).toFixed(2)}</span>
                     </div>
@@ -352,7 +352,7 @@ export default function SpcyAdminPage() {
                   {order.receipt_url && (
                     <button
                       onClick={() => setPreviewReceipt(order.receipt_url)}
-                      className="w-full bg-zinc-800 hover:bg-zinc-700 text-xs font-bold py-2 px-3 rounded-xl text-emerald-400 border border-zinc-700"
+                      className="w-full bg-slate-800 hover:bg-slate-700 text-xs font-bold py-2 px-3 rounded-xl text-sky-400 border border-slate-700"
                     >
                       查看付款收据截图
                     </button>
@@ -370,7 +370,7 @@ export default function SpcyAdminPage() {
                     {order.status !== 'completed' && (
                       <button
                         onClick={() => updateOrderStatus(order.id, 'completed')}
-                        className="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-2 rounded-xl text-xs"
+                        className="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2 rounded-xl text-xs"
                       >
                         标记为已完成
                       </button>
@@ -383,20 +383,20 @@ export default function SpcyAdminPage() {
         ) : (
           <div className="space-y-6">
             {/* 分类管理卡片 */}
-            <div className="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl space-y-4">
+            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-4">
               <div className="flex flex-wrap justify-between items-center gap-3">
-                <h2 className="text-base font-bold text-emerald-400">商品分类管理</h2>
+                <h2 className="text-base font-bold text-sky-400">商品分类管理</h2>
                 <form onSubmit={handleAddCategory} className="flex gap-2">
                   <input
                     type="text"
                     placeholder="输入新分类名称..."
                     value={newCatInput}
                     onChange={(e) => setNewCatInput(e.target.value)}
-                    className="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-sm outline-none focus:border-emerald-500"
+                    className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-sm outline-none focus:border-sky-500"
                   />
                   <button
                     type="submit"
-                    className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-1.5 rounded-xl text-xs whitespace-nowrap"
+                    className="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-4 py-1.5 rounded-xl text-xs whitespace-nowrap"
                   >
                     + 新增分类
                   </button>
@@ -407,7 +407,7 @@ export default function SpcyAdminPage() {
                 {categories.map((cat) => (
                   <div
                     key={cat.id}
-                    className="bg-zinc-950 border border-zinc-800 px-3 py-1.5 rounded-xl flex items-center gap-2 text-sm"
+                    className="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl flex items-center gap-2 text-sm"
                   >
                     {editingCatId === cat.id ? (
                       <>
@@ -415,17 +415,17 @@ export default function SpcyAdminPage() {
                           type="text"
                           value={editingCatName}
                           onChange={(e) => setEditingCatName(e.target.value)}
-                          className="bg-zinc-900 border border-emerald-500 rounded px-2 py-0.5 text-xs w-28 outline-none"
+                          className="bg-slate-900 border border-sky-500 rounded px-2 py-0.5 text-xs w-28 outline-none"
                         />
                         <button
                           onClick={() => handleUpdateCategory(cat.id, cat.name)}
-                          className="text-xs text-emerald-400 font-bold"
+                          className="text-xs text-sky-400 font-bold"
                         >
                           保存
                         </button>
                         <button
                           onClick={() => setEditingCatId(null)}
-                          className="text-xs text-zinc-500"
+                          className="text-xs text-slate-500"
                         >
                           取消
                         </button>
@@ -438,13 +438,13 @@ export default function SpcyAdminPage() {
                             setEditingCatId(cat.id);
                             setEditingCatName(cat.name);
                           }}
-                          className="text-xs text-zinc-400 hover:text-emerald-400 ml-1"
+                          className="text-xs text-slate-400 hover:text-sky-400 ml-1"
                         >
                           改名
                         </button>
                         <button
                           onClick={() => handleDeleteCategory(cat.id, cat.name)}
-                          className="text-xs text-zinc-500 hover:text-red-400"
+                          className="text-xs text-slate-500 hover:text-red-400"
                         >
                           ×
                         </button>
@@ -458,25 +458,25 @@ export default function SpcyAdminPage() {
             {/* 添加新商品表单 */}
             <form
               onSubmit={handleAddProduct}
-              className="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
+              className="bg-slate-900 border border-slate-800 p-4 rounded-2xl grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
             >
               <div className="sm:col-span-2">
-                <label className="block text-xs text-zinc-400 mb-1">商品名称 / 口味</label>
+                <label className="block text-xs text-slate-400 mb-1">商品名称 / 口味</label>
                 <input
                   type="text"
                   required
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="例如：SP2S Pod - Lychee Ice"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">分类</label>
+                <label className="block text-xs text-slate-400 mb-1">分类</label>
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm"
                 >
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.name}>
@@ -486,7 +486,7 @@ export default function SpcyAdminPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">价格 (RM)</label>
+                <label className="block text-xs text-slate-400 mb-1">价格 (RM)</label>
                 <input
                   type="number"
                   step="0.01"
@@ -494,22 +494,22 @@ export default function SpcyAdminPage() {
                   value={newPrice}
                   onChange={(e) => setNewPrice(e.target.value)}
                   placeholder="35.00"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-zinc-400 mb-1">商品图片 (可选)</label>
+                <label className="block text-xs text-slate-400 mb-1">商品图片 (可选)</label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(e) => setNewImageFile(e.target.files?.[0] || null)}
-                  className="w-full text-xs text-zinc-400"
+                  className="w-full text-xs text-slate-400"
                 />
               </div>
               <button
                 type="submit"
                 disabled={addingProduct}
-                className="sm:col-span-5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-2.5 rounded-xl text-sm"
+                className="sm:col-span-5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm"
               >
                 {addingProduct ? '正在上架...' : '+ 添加新商品'}
               </button>
@@ -520,19 +520,19 @@ export default function SpcyAdminPage() {
               {products.map((prod) => (
                 <div
                   key={prod.id}
-                  className="bg-zinc-900 border border-zinc-800 p-4 rounded-2xl flex justify-between items-center"
+                  className="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex justify-between items-center"
                 >
                   <div>
-                    <span className="text-[11px] text-emerald-400">{prod.category}</span>
+                    <span className="text-[11px] text-sky-400">{prod.category}</span>
                     <h3 className="font-bold text-sm">{prod.name}</h3>
-                    <p className="text-sm text-zinc-400 mt-0.5">RM {Number(prod.price).toFixed(2)}</p>
+                    <p className="text-sm text-slate-400 mt-0.5">RM {Number(prod.price).toFixed(2)}</p>
                   </div>
                   <div className="flex flex-col gap-2">
                     <button
                       onClick={() => toggleProductStock(prod.id, prod.in_stock)}
                       className={`text-xs font-bold px-3 py-1.5 rounded-lg ${
                         prod.in_stock
-                          ? 'bg-emerald-500/20 text-emerald-400'
+                          ? 'bg-sky-500/20 text-sky-400'
                           : 'bg-red-500/20 text-red-400'
                       }`}
                     >
@@ -540,7 +540,7 @@ export default function SpcyAdminPage() {
                     </button>
                     <button
                       onClick={() => deleteProduct(prod.id)}
-                      className="text-xs text-zinc-500 hover:text-red-400 text-right"
+                      className="text-xs text-slate-500 hover:text-red-400 text-right"
                     >
                       删除
                     </button>
@@ -557,11 +557,11 @@ export default function SpcyAdminPage() {
           onClick={() => setPreviewReceipt(null)}
           className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
         >
-          <div className="max-w-md w-full bg-zinc-900 p-3 rounded-2xl space-y-3">
+          <div className="max-w-md w-full bg-slate-900 p-3 rounded-2xl space-y-3">
             <img src={previewReceipt} alt="Receipt" className="w-full rounded-xl max-h-[75vh] object-contain" />
             <button
               onClick={() => setPreviewReceipt(null)}
-              className="w-full bg-zinc-800 py-2 rounded-xl text-sm font-bold"
+              className="w-full bg-slate-800 py-2 rounded-xl text-sm font-bold"
             >
               关闭预览
             </button>
