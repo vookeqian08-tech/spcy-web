@@ -154,7 +154,7 @@ export default function SpcyStorePage() {
         <div className="max-w-5xl mx-auto flex justify-between items-center gap-3">
           <div className="flex items-center gap-3">
             <img
-              src="/logo.png"
+              src="/logo.jpeg"
               alt="spcy.em Logo"
               className="h-10 w-auto max-w-[120px] rounded-lg object-contain"
               onError={(e) => {
